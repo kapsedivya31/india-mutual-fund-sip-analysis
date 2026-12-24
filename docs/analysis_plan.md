@@ -47,3 +47,15 @@ Known data oddities (logged, not hidden):
 - Inferred: market falls seem to slow SIP growth with a delay rather than break it. After Mar 2020 the
   contribution slid 15% over 8 months (8,641 to 7,302 crore). Eight data points, so this is not proof.
 - Limit: correlation only, one market proxy, monthly data.
+
+
+## Q3 result (run 24 Dec 2026)
+Method (assumed): Rs 10,000 on the first trading day on or after the 5th, Dec 2016 to Nov 2026 (120 instalments,
+Rs 12 lakh invested), valued at the 23 Dec 2026 NAV. Direct-Growth plans. No tax, no exit load.
+- Measured: SIP XIRR ranged from 21.1% (Nippon India Small Cap) to 11.7% (UTI Nifty 50 Index).
+  Mid cap 19.1%, HDFC Flexi Cap 18.1%, Parag Parikh Flexi Cap 17.3%, SBI Contra 17.1%, ELSS 15.9%,
+  UTI Value 14.3%, ICICI Large Cap 14.0%, Balanced Advantage 11.9%.
+- Measured: worst price fall ranged from -27.0% (Balanced Advantage) to -48.6% (Small Cap).
+  Months underwater: from 1 (Parag Parikh) to 19 (SBI Contra), out of 120.
+- Inferred: the deepest falls are mostly the March 2020 crash (not checked fund by fund).
+- Limit: survivorship bias (10 well-known funds alive today), a single 10-year window, past returns do not predict future ones.
