@@ -29,3 +29,21 @@ Rules:
 Known data oddities (logged, not hidden):
 - Dec 2025 and Jan 2026 both show 31,002 crore; Jun and Jul 2018 both 7,554; Oct and Nov 2018 both 7,985. Year totals tie out, so no conclusions rest on these months.
 - Contributing accounts is blank for FY 2023-24.
+
+
+## Q1 result
+- Measured: SIP contribution peaked at 32,490 crore (Sep 2026); Nov 2026 was 31,965 crore.
+- Measured: year-on-year growth fell from 17.2% (Dec 2025) to 8.6% (Nov 2026), the lowest since Apr 2021.
+  Apr-Nov 2026 is +12.9% on the same eight months of 2025. Full years: FY25 +45.2%, FY26 +20.8%.
+- Measured: stoppage ratio was above 100% in Apr, Oct and Nov 2026 (Oct 116.7%). It counts completed SIPs
+  and failed instalments, so it does not show how many investors chose to quit.
+- Trap avoided: FY 2026-27 is only 8 months, so it was compared with the same 8 months of 2025, not a full year.
+
+## Q2 result
+- Measured: no same-month link between Nifty return and SIP growth (rho -0.11, Holm p 0.66).
+- Measured: Nifty return one month earlier vs SIP growth, rho +0.22, raw p 0.014, Holm p 0.054 (4 lags tested).
+  Not significant after correction. Treated as a hint only.
+- Measured: after the 8 months with a Nifty fall over 5%, SIP contribution rose in the next month in only 2.
+- Inferred: market falls seem to slow SIP growth with a delay rather than break it. After Mar 2020 the
+  contribution slid 15% over 8 months (8,641 to 7,302 crore). Eight data points, so this is not proof.
+- Limit: correlation only, one market proxy, monthly data.
