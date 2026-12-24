@@ -1,0 +1,19 @@
+# raw downloads and databases (big, re-creatable)
+data/raw/
+*.db
+
+# python
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+
+# private notes and scratch
+scratch/
+LEARNING_LOG.md
+PROGRESS.md
+
+# secrets and OS/editor junk
+.env
+~$*
+.DS_Store
+Thumbs.db
