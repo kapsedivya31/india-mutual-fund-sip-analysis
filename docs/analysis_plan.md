@@ -7,8 +7,8 @@ Q1. Is SIP momentum slowing?
     stoppage ratio for Apr to Nov 2026 plus full-year totals.
 Q2. Do SIP contributions hold up when the market falls?
     Monthly change in SIP contribution vs Nifty 50 monthly return, lag 0 to 3 months.
-    Supporting evidence: 8 months of monthly stoppage ratio, full-year stoppage ratios,
-    and net flows by category from AMFI Monthly Excel files. Correlation only.
+    Supporting evidence: 8 months of monthly stoppage ratio and full-year stoppage ratios.
+    Correlation only.
 Q3. What would a monthly SIP have delivered, and how bumpy?
     XIRR and maximum drawdown for 10 Direct-Growth funds over a 10-year window.
 
@@ -23,12 +23,27 @@ Rules:
 - Stoppage ratio = SIPs discontinued or completed / new SIPs registered. It is not "% of investors who quit".
 - April 2025 is a series break (legacy SIPs moved into the discontinued count). Never compare across it silently.
 - Monthly stoppage data exists for Apr to Nov 2026 only. Earlier years are full-year totals, so Q2 cannot rest on stoppage alone.
+- A part-year (FY 2026-27 has 8 months) is never compared with a full year. Compare the same months instead.
 - The 10 funds are well-known funds that exist today, so results have survivorship bias (stated in the README).
 - Tag every finding: measured / inferred / assumed.
+
+Methods:
+- Spearman rank correlation, because SIP growth and Nifty returns are skewed (March 2020) and the link need not be a straight line.
+- Four lags tested in Q2, so p-values are Holm-corrected. Raw p-values are shown next to the corrected ones.
+- SIP growth is month-on-month % change, not the level, because both series trend and levels would give a false link.
+- XIRR for the SIP return (money goes in on 120 dates). Max drawdown = worst peak-to-trough fall of the fund price in the window.
+- SIP rule (assumed): Rs 10,000 on the first trading day on or after the 5th of each month, Dec 2016 to Nov 2026.
 
 Known data oddities (logged, not hidden):
 - Dec 2025 and Jan 2026 both show 31,002 crore; Jun and Jul 2018 both 7,554; Oct and Nov 2018 both 7,985. Year totals tie out, so no conclusions rest on these months.
 - Contributing accounts is blank for FY 2023-24.
+- The "Apr 26-Nov 26" cumulative row shows 1,079.46 lakh outstanding accounts, not the same as Nov-26 (1,079.21). Not used as a month.
+
+Changes from the first plan (written down so nothing is hidden):
+- 24 Dec 2026, before Q2 was run: Q2 was first "does the stoppage ratio rise after market falls". Monthly stoppage exists for only
+  8 months, so Q2 now uses monthly SIP contribution growth (about 10 years) and keeps stoppage as supporting evidence.
+- 29 Dec 2026: the plan listed "net flows by category from AMFI Monthly Excel files" as supporting evidence for Q2. It was not used in v1.
+  The Nov 2026 AMFI Excel was downloaded as a reference only. It can be added later if time allows.
 
 
 ## Q1 result
@@ -48,8 +63,7 @@ Known data oddities (logged, not hidden):
   contribution slid 15% over 8 months (8,641 to 7,302 crore). Eight data points, so this is not proof.
 - Limit: correlation only, one market proxy, monthly data.
 
-
-## Q3 result (run 24 Dec 2026)
+## Q3 result
 Method (assumed): Rs 10,000 on the first trading day on or after the 5th, Dec 2016 to Nov 2026 (120 instalments,
 Rs 12 lakh invested), valued at the 23 Dec 2026 NAV. Direct-Growth plans. No tax, no exit load.
 - Measured: SIP XIRR ranged from 21.1% (Nippon India Small Cap) to 11.7% (UTI Nifty 50 Index).
