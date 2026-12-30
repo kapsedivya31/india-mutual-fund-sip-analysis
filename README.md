@@ -19,6 +19,14 @@ Each finding is tagged **[measured]** (computed from the data), **[inferred]** (
 
 ![SIP return and worst fall by fund](results/q3_sip_returns.png)
 
+## Power BI report
+
+A four-page report built from the tables in `powerbi/data/`: SIP momentum, stoppage ratio, market link, and fund returns.
+Open [`powerbi/india_sip_report.pdf`](powerbi/india_sip_report.pdf) to read it, or `powerbi/india_sip_report.pbix` in the free Power BI Desktop.
+
+![Page 1: SIP momentum](powerbi/screenshots/page1_momentum.png)
+![Page 4: fund returns](powerbi/screenshots/page4_funds.png)
+
 ## Questions and answers
 
 | # | Question | Answer in one line | Details |
@@ -52,6 +60,7 @@ pip install pandas scipy matplotlib requests
 2. `python scripts/fetch_funds.py` downloads the 10 fund price histories and prints a data-quality table.
 3. `python scripts/q1_q2_sip_trend.py` runs Q1 and Q2.
 4. `python scripts/q3_sip_returns.py` runs Q3. It first checks its own maths (a flat price must give 0%, a steady 12% price must give 12%).
+5. `python scripts/export_powerbi.py`
 
 ## Repository layout
 
@@ -60,6 +69,7 @@ data/manual/    the AMFI SIP tables (hand-copied, public, small)
 docs/           analysis plan with results, one-page memo
 scripts/        price downloads, Q1/Q2 trend and market link, Q3 SIP returns
 results/        output tables and charts
+powerbi/        tables, report file and PDF for Power BI
 ```
 
 ## Limitations

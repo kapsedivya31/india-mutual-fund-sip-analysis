@@ -1,7 +1,8 @@
 """Q3: what would a Rs 10,000 monthly SIP have delivered, and how bumpy was it?
 Rule: invest on the first trading day on or after the 5th of each month, Dec 2016 to Nov 2026 (120 instalments),
 valued at the last NAV in each file. Money-weighted return = XIRR.
-Reads  data/raw/fund_summary.csv and data/raw/nav_<code>.csv   Writes results/q3_sip_returns.csv, results/q3_sip_returns.png
+Reads  data/raw/fund_summary.csv and data/raw/nav_<code>.csv
+Writes results/q3_sip_returns.csv, results/q3_sip_paths.csv (value of each SIP over time), results/q3_sip_returns.png
 Run from the project folder:  python scripts/q3_sip_returns.py"""
 from pathlib import Path
 
@@ -27,7 +28,7 @@ def xirr(cashflows):
 
 
 def sip_run(nav):
-    """nav: Series indexed by date. Returns (instalment dates, invested, value, xirr, months underwater, drawdown)."""
+    """nav: Series indexed by date. Returns (instalment dates, invested, value, xirr, months underwater, drawdown, path)."""
     months = pd.date_range(FIRST, LAST, freq="MS")
     targets = [m + pd.Timedelta(days=SIP_DAY - 1) for m in months]
     idx = nav.index.searchsorted(targets)               # first NAV date on or after the 5th
@@ -39,29 +40,36 @@ def sip_run(nav):
     cfs = [(d, -AMOUNT) for d in dates] + [(nav.index[-1], end_value)]
     window = nav.loc[dates[0]:]
     dd = (window / window.cummax() - 1).min()
-    return dates, invested[-1], end_value, xirr(cfs), int((value_then < invested).sum()), dd
+    path = pd.DataFrame({"date": list(dates) + [nav.index[-1]],
+                         "invested_rs": list(invested) + [invested[-1]],
+                         "value_rs": list(value_then) + [end_value]})    # last row = valued at the latest NAV
+    return dates, invested[-1], end_value, xirr(cfs), int((value_then < invested).sum()), dd, path
 
 
 # ---- self-test of the maths before using it on real funds ----
 flat = pd.Series(100.0, index=pd.date_range("2016-11-01", "2026-12-31", freq="D"))
-_, inv, val, r, under, dd = sip_run(flat)
+_, inv, val, r, under, dd, _ = sip_run(flat)
 assert abs(val - inv) < 1e-6 and abs(r) < 1e-6 and dd == 0, "flat NAV must give 0% return"
 growth = pd.Series(100 * 1.12 ** ((flat.index - flat.index[0]).days / 365.0), index=flat.index)
-_, _, _, r, _, _ = sip_run(growth)
+_, _, _, r, _, _, _ = sip_run(growth)
 assert abs(r - 0.12) < 0.002, "a NAV compounding at 12% a year must give about 12% XIRR"
 print("self-tests passed (flat NAV -> 0%, steady 12% NAV -> 12%)\n")
 
 summary = pd.read_csv(RAW / "fund_summary.csv")
-out = []
+out, paths = [], []
 for _, f in summary.iterrows():
     nav = pd.read_csv(RAW / f"nav_{f.code}.csv", parse_dates=["date"]).set_index("date")["nav"].sort_index()
-    dates, inv, val, r, under, dd = sip_run(nav)
+    dates, inv, val, r, under, dd, path = sip_run(nav)
+    paths.append(path.assign(code=f.code, fund=f.label))
     out.append({"code": f.code, "fund": f.label, "invested_rs": round(inv), "value_rs": round(val),
                 "gain_x": round(val / inv, 2), "xirr_pct": round(r * 100, 1),
                 "max_drawdown_pct": round(dd * 100, 1), "months_underwater_of_120": under,
                 "valued_on": nav.index[-1].date()})
 res = pd.DataFrame(out).sort_values("xirr_pct", ascending=False).reset_index(drop=True)
 res.to_csv(RES / "q3_sip_returns.csv", index=False)
+allpaths = pd.concat(paths)
+allpaths[["invested_rs", "value_rs"]] = allpaths[["invested_rs", "value_rs"]].round(2)
+allpaths.to_csv(RES / "q3_sip_paths.csv", index=False)
 print(res.drop(columns="code").to_string())
 print("\nNOTE: survivorship bias. These 10 are well-known funds that exist today; funds that were closed or merged are not here.")
 
